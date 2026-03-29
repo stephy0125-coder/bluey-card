@@ -4,17 +4,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmationMessage = document.getElementById('confirmation-message');
     const intro = document.getElementById('bluey-intro');
 
+    const cardFront = card.querySelector('.card-front');
+    const cardBack = card.querySelector('.card-back');
+
+    // Safari/iOS fix: backface-visibility is unreliable on mobile Safari,
+    // so we toggle visibility at the animation midpoint (400ms of 800ms).
+    cardBack.style.visibility = 'hidden';
+
+    let flipTimer;
+
     // 1. Lógica para abrir/cerrar la tarjeta al hacer click
     card.addEventListener('click', function(e) {
         // Evitamos que se abra si hacemos click en el botón interno de la trasera
         if (e.target.closest('.scroll-btn')) return;
 
+        clearTimeout(flipTimer);
+        const isOpening = !this.classList.contains('open');
         this.classList.toggle('open');
 
-        if (this.classList.contains('open')) {
+        if (isOpening) {
+            // At midpoint of flip, hide front and reveal back
+            flipTimer = setTimeout(() => {
+                cardFront.style.visibility = 'hidden';
+                cardBack.style.visibility = 'visible';
+            }, 400);
             intro.currentTime = 0;
             intro.play();
         } else {
+            // At midpoint of flip back, hide back and reveal front
+            flipTimer = setTimeout(() => {
+                cardBack.style.visibility = 'hidden';
+                cardFront.style.visibility = 'visible';
+            }, 400);
             intro.pause();
             intro.currentTime = 0;
         }

@@ -42,6 +42,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+    -webkit-perspective: 1200px;
     perspective: 1200px;
     width: 100%;
 }
