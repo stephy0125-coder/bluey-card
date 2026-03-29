@@ -1,0 +1,714 @@
+/* ========================================
+   CSS ORGANIZATION - Isabelle's Card
+   ======================================== */
+
+/* --- ROOT VARIABLES --- */
+:root {
+    --bluey-main: #90CAF9;
+    --bluey-dark: #1565C0;
+    --bingo-orange: #FFB74D;
+    --text-color: #333;
+    --bg-soft: #E3F2FD;
+}
+
+/* --- GLOBAL STYLES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Jost', sans-serif;
+    background-color: var(--bg-soft);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* --- MAIN CONTAINER --- */
+.main-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+/* ========================================
+   CARD SECTION - Front/Back Flip Effect
+   ======================================== */
+
+.card-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+    width: 100%;
+}
+
+.invitation-card {
+    width: 400px;
+    height: 600px;
+    position: relative;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-radius: 25px;
+}
+
+.invitation-card.open {
+    transform: rotateY(-180deg);
+}
+
+.card-front,
+.card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    border: 8px solid white;
+}
+
+/* Only the visible face receives clicks */
+.invitation-card:not(.open) .card-back {
+    pointer-events: none;
+}
+
+.invitation-card.open .card-front {
+    pointer-events: none;
+}
+
+/* --- CARD FRONT --- */
+.card-front {
+    background-color: var(--bluey-main);
+    color: white;
+    overflow: hidden;
+}
+
+.card-bg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../images/background.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.card-content-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 20px 0;
+    text-align: center;
+}
+
+.card-front h1 {
+    font-family: 'Pacifico', cursive;
+    color: white;
+    font-size: 3.5rem;
+    text-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    position: absolute;
+    top: -110px;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+}
+
+.bluey-container {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 4;
+}
+
+.bluey-img {
+    width: 260px;
+    max-height: 320px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.25));
+    transition: transform 0.3s ease;
+}
+
+.invitation-card:hover .bluey-img,
+.invitation-card:active .bluey-img {
+    transform: scale(1.05) translateY(-5px);
+}
+
+
+.front-footer {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 10px 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    white-space: nowrap;
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.child-name {
+    font-weight: bold;
+    color: var(--bluey-dark);
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.tap-instruction {
+    font-size: 0.8rem;
+    color: var(--text-color);
+    animation: pulse 1.5s infinite;
+    text-align: center;
+}
+
+/* --- CARD BACK CHARACTERS --- */
+.card-back-char {
+    position: absolute;
+    bottom: 0;
+    height: 140px;
+    mix-blend-mode: multiply;
+    z-index: 0;
+}
+
+.card-back-char-left {
+    left: -10px;
+}
+
+.card-back-char-right {
+    right: -8px;
+}
+
+/* --- CARD BACK --- */
+.card-back {
+    background-color: white;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 30px 80px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card-back h2 {
+    font-family: 'Pacifico', cursive;
+    color: var(--bluey-dark);
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.joins-us {
+    color: var(--bingo-orange);
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.details {
+    background: var(--bg-soft);
+    padding: 20px;
+    border-radius: 15px;
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.details p {
+    margin: 10px 0;
+    font-size: 1.05rem;
+}
+
+.scroll-btn {
+    background-color: var(--bluey-dark);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.scroll-btn:hover {
+    background-color: #0d47a1;
+    transform: translateY(-3px);
+}
+
+.scroll-btn:active {
+    transform: translateY(-1px);
+}
+
+/* ========================================
+   RSVP SECTION - Form Styling
+   ======================================== */
+
+.rsvp-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.rsvp-char {
+    position: absolute;
+    bottom: 0;
+    height: 240px;
+    z-index: 2;
+    mix-blend-mode: multiply;
+    transition: bottom 0.3s ease;
+}
+
+.rsvp-wrapper.chars-down .rsvp-char {
+    bottom: -200px;
+}
+
+.rsvp-char-left {
+    left: -10px;
+}
+
+.rsvp-char-right {
+    right: -100px;
+}
+
+.rsvp-section {
+    width: 100%;
+    max-width: 600px;
+    padding: 60px 40px;
+    background: white;
+    margin-top: -20px;
+    border-radius: 40px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 1;
+}
+
+.rsvp-section h2 {
+    font-family: 'Fredoka One', cursive;
+    color: var(--bluey-dark);
+    font-size: 2.4rem;
+    margin-bottom: 10px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.rsvp-section > p {
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 30px;
+    font-size: 1rem;
+}
+
+#rsvp-form {
+    margin-top: 30px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--bluey-dark);
+    font-family: 'Fredoka One', cursive;
+    letter-spacing: 0.5px;
+}
+
+.input-group input,
+.input-group textarea,
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--bg-soft);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+    color: var(--text-color);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%231565C0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    cursor: pointer;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: var(--bluey-dark);
+    box-shadow: 0 0 8px rgba(21, 101, 192, 0.2);
+}
+
+/* --- CUSTOM SELECT --- */
+.custom-select {
+    position: relative;
+    width: 100%;
+}
+
+.custom-select-btn {
+    width: 100%;
+    padding: 12px 40px 12px 12px;
+    border: 2px solid var(--bg-soft);
+    border-radius: 10px;
+    background: white;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-color);
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-select-btn:focus,
+.custom-select.open .custom-select-btn {
+    outline: none;
+    border-color: var(--bluey-dark);
+    box-shadow: 0 0 8px rgba(21, 101, 192, 0.2);
+}
+
+.custom-select-arrow {
+    font-size: 0.7rem;
+    color: var(--bluey-dark);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.custom-select.open .custom-select-arrow {
+    transform: rotate(180deg);
+}
+
+.custom-select-list {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 2px solid var(--bg-soft);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    list-style: none;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.custom-select.open .custom-select-list {
+    display: block;
+}
+
+.custom-select-list li {
+    padding: 14px 16px;
+    font-size: 1rem;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.custom-select-list li:not(:last-child) {
+    border-bottom: 1px solid var(--bg-soft);
+}
+
+.custom-select-list li:hover {
+    background: var(--bg-soft);
+}
+
+.custom-select-list li.selected {
+    color: var(--bluey-dark);
+    font-weight: bold;
+    background: #EEF6FF;
+}
+
+.radio-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.radio-group input {
+    display: none;
+}
+
+.radio-label {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--bg-soft);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.radio-label:hover {
+    border-color: var(--bluey-dark);
+    background-color: rgba(144, 202, 249, 0.1);
+}
+
+input[type="radio"]:checked + .radio-label.yes {
+    background: #A5D6A7;
+    color: white;
+    border-color: #4CAF50;
+}
+
+input[type="radio"]:checked + .radio-label.no {
+    background: #EF9A9A;
+    color: white;
+    border-color: #F44336;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--bingo-orange);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #ff9800;
+    transform: translateY(-2px);
+}
+
+.submit-btn:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   UTILITIES & ANIMATIONS
+   ======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+#confirmation-message {
+    text-align: center;
+    background: #A5D6A7;
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1rem;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   RESPONSIVE - Tablet (≤ 768px)
+   ======================================== */
+@media (max-width: 768px) {
+    .invitation-card {
+        width: 360px;
+        height: 540px;
+    }
+
+    .bluey-img {
+        width: 220px;
+        max-height: 280px;
+    }
+
+    .rsvp-char {
+        height: 180px;
+    }
+
+    .rsvp-char-right {
+        right: -50px;
+    }
+
+    .rsvp-section {
+        padding: 50px 30px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - Mobile (≤ 520px)
+   ======================================== */
+@media (max-width: 520px) {
+    .card-section {
+        height: 100svh;
+        padding: 10px;
+    }
+
+    .invitation-card {
+        width: 88vw;
+        height: 132vw;
+    }
+
+    .card-front h1 {
+        font-size: 2.2rem;
+    }
+
+    .bluey-img {
+        width: 62vw;
+        max-height: 54vw;
+    }
+
+    .bluey-container {
+        bottom: 65px;
+    }
+
+    .front-footer {
+        bottom: 12px;
+        padding: 8px 16px;
+    }
+
+    .child-name {
+        font-size: 1rem;
+    }
+
+    .tap-instruction {
+        font-size: 0.75rem;
+    }
+
+    .card-back h2 {
+        font-size: 1.7rem;
+        margin-bottom: 10px;
+    }
+
+    .joins-us {
+        margin-bottom: 15px;
+    }
+
+    .details {
+        padding: 14px;
+        margin-bottom: 20px;
+    }
+
+    .details p {
+        font-size: 0.9rem;
+    }
+
+    .rsvp-wrapper {
+        margin-bottom: 20px;
+    }
+
+    .rsvp-char {
+        height: 120px;
+    }
+
+    .rsvp-char-left {
+        left: -5px;
+    }
+
+    .rsvp-char-right {
+        right: -5px;
+    }
+
+    .rsvp-section {
+        padding: 40px 20px 150px;
+        border-radius: 25px;
+        margin-top: 10px;
+    }
+
+    .rsvp-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .rsvp-section > p {
+        font-size: 0.9rem;
+    }
+
+    .radio-group {
+        flex-direction: column;
+    }
+
+    .submit-btn {
+        padding: 15px;
+        font-size: 1rem;
+    }
+
+    .input-group select {
+        font-size: 1.1rem;
+        padding: 16px 40px 16px 16px;
+        border-radius: 14px;
+    }
+
+    .input-group select option {
+        font-size: 1.1rem;
+        padding: 14px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE - Small Mobile (≤ 380px)
+   ======================================== */
+@media (max-width: 380px) {
+    .invitation-card {
+        width: 92vw;
+        height: 138vw;
+    }
+
+    .card-front h1 {
+        font-size: 1.9rem;
+    }
+
+    .rsvp-char {
+        display: none;
+    }
+
+    .rsvp-section {
+        padding: 35px 16px;
+    }
+
+    .rsvp-section h2 {
+        font-size: 1.6rem;
+    }
+}

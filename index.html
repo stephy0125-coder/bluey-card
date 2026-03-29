@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Cumpleaños de Isabelle! - Bluey Party</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;700&family=Pacifico&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="card-section">
+            <div class="invitation-card" id="card">
+
+                <div class="card-front">
+                    <div class="card-bg-layer"></div>
+
+                    <div class="bluey-container">
+                        <h1>¡Hooray!</h1>
+                        <img src="images/bluey-pastel.png" alt="Bluey con pastel" class="bluey-img">
+                    </div>
+
+                    <div class="front-footer">
+                        <p class="child-name">Isabelle cumple 2</p>
+                        <p class="tap-instruction">Toca para abrir 🐾</p>
+                    </div>
+                </div>
+
+                <div class="card-back">
+                    <img src="images/bingo.png" alt="Bingo" class="card-back-char card-back-char-left">
+                    <img src="images/CHLOES_DAD.png" alt="Chloe's Dad" class="card-back-char card-back-char-right">
+
+                    <h2>¡Estás Invitado!</h2>
+                    <p class="joins-us">Acompáñanos a jugar</p>
+
+                    <div class="details">
+                        <p><strong>Fecha:</strong> 11 de Abril, 2026</p>
+                        <p><strong>Hora:</strong> 3:00 PM</p>
+                        <p><strong>Lugar:</strong> 3927 Overlook Ridge LN, Gainesville, GA</p>
+                    </div>
+
+                    <button class="scroll-btn" onclick="scrollToRSVP()">Confirmar Asistencia</button>
+                </div>
+            </div>
+        </div>
+        
+
+        <div class="rsvp-wrapper">
+            <img src="images/poodle.png" alt="Poodle" class="rsvp-char rsvp-char-left">
+            <img src="images/bluey-friends.png" alt="Bluey y amigos" class="rsvp-char rsvp-char-right">
+
+        <div class="rsvp-section" id="rsvp">
+            <h2>¿Vendrás a jugar?</h2>
+            <p>Por favor, confirma tu asistencia para preparar suficientes juegos.</p>
+            
+            <form id="rsvp-form">
+                <div class="input-group">
+                    <label for="name">Nombre del invitado:</label>
+                    <input type="text" id="name" name="name" required placeholder="Ej: Bingo o Bandit">
+                </div>
+                
+                <div class="input-group">
+                    <label>¿Confirmas tu asistencia?</label>
+                    <div class="radio-group">
+                        <input type="radio" id="yes" name="attendance" value="yes" required>
+                        <label for="yes" class="radio-label yes">¡Sí, ahí estaré!</label>
+                        
+                        <input type="radio" id="no" name="attendance" value="no">
+                        <label for="no" class="radio-label no">No puedo ir</label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Número de Acompañantes:</label>
+                    <div class="custom-select" id="acompanantes-select">
+                        <button type="button" class="custom-select-btn">
+                            <span class="custom-select-text">Selecciona una opción</span>
+                            <span class="custom-select-arrow">▼</span>
+                        </button>
+                        <ul class="custom-select-list">
+                            <li data-value="1">1 acompañante</li>
+                            <li data-value="2">2 acompañantes</li>
+                            <li data-value="3">3 acompañantes</li>
+                            <li data-value="4">4 acompañantes</li>
+                            <li data-value="5">5 o más</li>
+                        </ul>
+                        <input type="hidden" name="acompanantes" id="acompanantes">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Enviar Confirmacion</button>
+            </form>
+            <div id="confirmation-message" class="hidden">
+                ¡Gracias por confirmar! Nos vemos pronto para jugar Keepy Uppy. 🎈
+            </div>
+        </div>
+        </div>
+
+    </div>
+
+    <audio id="bluey-intro" src="intro-HQ/Bluey - Intro _ Opening [1080p HD] - (256 Kbps).mp3" preload="auto"></audio>
+    <script src="js/script.js"></script>
+</body>
+</html>
